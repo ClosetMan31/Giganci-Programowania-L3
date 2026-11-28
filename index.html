@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050a12">
+  <meta name="description" content="AFTERHOURS — a story-driven 2D clicker about a crew on a playful midnight adventure.">
+  <title>AFTERHOURS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <h1 class="brand-title">AFTERHOURS</h1>
+    </header>
+
+    <main class="layout">
+      <section class="main-column">
+        <section class="mission-card" aria-labelledby="mission-title">
+          <div class="scene-glow"></div><div class="moon"></div>
+          <div class="building building-back"><i></i><i></i><i></i><i></i></div>
+          <div class="building building-front"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="street"></div><div class="street-line"></div>
+          <div class="destination-overlay"><span class="location-tag">CURRENT DESTINATION</span><h2 id="mission-title">Museum of Oddities</h2></div>
+        </section>
+
+        <section class="mission-controls"><div class="mission-progress"><div class="progress-copy"><span>MISSION PROGRESS</span><strong>$<span id="progress-count">0</span> / $<span id="goal-count">25</span></strong></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div><span class="progress-marker"></span></div></div><button class="tap-button" id="tap-button"><span class="tap-spark">$</span><span class="tap-label"><strong>MAKE YOUR MOVE</strong><small>Tap to collect cash</small></span><span class="tap-value">+$<b id="tap-power">1</b></span></button></section>
+
+        <section class="story-beat" aria-live="polite"><span class="story-kicker" id="story-chapter">CHAPTER 01 · THE INVITATION</span><p id="story-text">A mysterious invitation lands at the crew's hideout. The city’s strangest museum is hosting a midnight gala.</p></section>
+
+        <section class="lower-grid">
+          <article class="section-card crew-card"><div class="section-heading"><div><p class="eyebrow">THE NIGHT CREW</p><h3>Your crew</h3></div><span class="tiny-count">03 MEMBERS</span></div>
+            <div class="crew-list">
+              <div class="crew-member"><div class="avatar avatar-vex"><span aria-hidden="true"></span><i class="member-status"></i></div><div class="member-info"><strong>Vesper</strong><small>THE PLANNER</small></div><span class="member-stat">ACTIVE</span><div class="member-track"><i style="width: 42%"></i></div></div>
+              <div class="crew-member"><div class="avatar avatar-slate"><span aria-hidden="true"></span><i class="member-status"></i></div><div class="member-info"><strong>Slate</strong><small>THE LOOKOUT</small></div><span class="member-stat">ACTIVE</span><div class="member-track"><i style="width: 67%"></i></div></div>
+              <div class="crew-member"><div class="avatar avatar-bolt"><span aria-hidden="true"></span><i class="member-status"></i></div><div class="member-info"><strong>Bolt</strong><small>THE DRIVER</small></div><span class="member-stat">ACTIVE</span><div class="member-track"><i style="width: 28%"></i></div></div>
+            </div>
+          </article>
+          <article class="section-card challenge-card"><div class="section-heading"><div><p class="eyebrow">QUICK LITTLE CHALLENGES</p><h3 id="challenge-title">Signal scan</h3></div><span class="challenge-clock">⏱ <b id="challenge-time">12</b>s</span></div><div class="game-tabs" role="group" aria-label="Choose a minigame"><button class="game-tab selected" data-game="scan">SCAN</button><button class="game-tab" data-game="memory">MEMORY</button><button class="game-tab" data-game="timing">TIMING</button><button class="game-tab" data-game="pattern">PATTERN</button></div><p class="challenge-copy" id="challenge-copy">Find the unique signal in the grid.</p><div class="spark-grid" id="spark-grid" aria-label="Minigame board"></div><div class="challenge-footer"><span id="challenge-status">Win a bonus and crew income.</span><button id="challenge-start" class="text-button">START <span>↗</span></button></div></article>
+        </section>
+      </section>
+
+      <aside class="side-column">
+        <section class="section-card stash-card"><div class="side-heading"><div><p class="eyebrow">YOUR LITTLE FORTUNE</p><h3>Cash on hand</h3></div></div><div class="stash-total"><span id="stash-cash">$0</span><small>AVAILABLE USD</small></div><div class="stash-divider"></div><div class="stash-row"><span>Per tap</span><strong>+$<b id="stash-power">1</b></strong></div><div class="stash-row"><span>Crew income</span><strong>+$<b id="stash-auto">0</b><small>/ sec</small></strong></div></section>
+        <section class="section-card rebirth-card"><div class="side-heading"><div><p class="eyebrow">PERMANENT PROGRESSION</p><h3>Rebirth</h3></div><span class="rebirth-emblem">↻</span></div><p class="rebirth-copy">Finish the story, reset this run, and earn more USD forever.</p><div class="rebirth-stats"><div><small>REBIRTHS</small><strong id="rebirth-count">0</strong></div><div><small>INCOME BOOST</small><strong id="rebirth-boost">+0%</strong></div></div><button class="rebirth-button" id="rebirth-button" disabled>COMPLETE THE STORY</button><p class="rebirth-hint" id="rebirth-hint">Finish every story mission to unlock rebirth.</p></section>
+        <section class="section-card upgrade-card"><div class="section-heading"><div><p class="eyebrow">A LITTLE IMPROVEMENT</p><h3>Gear up</h3></div><span class="upgrade-count" id="upgrade-level">LV. 01</span></div><div class="upgrade-art"><div class="gear-orbit orbit-one"></div><div class="gear-orbit orbit-two"></div><div class="gear-bag">◈</div><span class="gear-star star-a">✦</span><span class="gear-star star-b">✧</span></div><p class="upgrade-title">Comfy sneakers</p><p class="upgrade-desc">Move quietly. Collect more.</p><div class="upgrade-effect"><span>NEXT UPGRADE</span><b>+$1 per tap</b></div><button class="buy-button" id="buy-upgrade"><span>UPGRADE</span><strong><b id="upgrade-cost">$15</b></strong></button><p class="upgrade-hint" id="upgrade-hint">A small step for your crew.</p></section>
+        <section class="section-card map-card"><div class="section-heading"><div><p class="eyebrow">THE NIGHT IS YOUNG</p><h3>City map</h3></div><span class="map-pin">⌖</span></div><div class="map-route"><div class="route-line"></div><div class="map-stop active" id="current-stop"><span class="stop-dot">01</span><div><b id="map-current-name">Museum of Oddities</b><small id="map-current-status">CURRENT</small></div><span class="stop-check">✓</span></div><div class="map-stop" id="second-stop"><span class="stop-dot">02</span><div><b id="map-next-name">Moonlight Arcade</b><small>UP NEXT</small></div><span class="stop-lock">⌑</span></div><div class="map-stop locked" id="third-stop"><span class="stop-dot">03</span><div><b id="map-third-name">Velvet Rooftop</b><small>COMING SOON</small></div><span class="stop-lock">⌑</span></div></div><div class="map-note"><span>✳</span> Follow the crew's story across the city.</div></section>
+        <div class="side-footer"><span>MADE FOR LATE NIGHTS</span><span>✦ &nbsp; HAVE FUN, STAY SILLY</span></div>
+      </aside>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer class="mobile-footer">A FICTIONAL LITTLE ADVENTURE <span>•</span> MADE FOR FUN</footer>
+  </div>
+</body>
+</html>
